@@ -7,26 +7,22 @@ terraform {
   }
 }
 ########################
-#DEFAULT VPC + SUBNET
+ #DEFAULT VPC + SUBNET
 ########################
 data "aws_vpc" "default" {
   default = true
 }
 
-data "aws_subnets" "default" {
+data "aws_subnet" "az" {
   filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.default.id]
-  }
+    name   = "availability-zone"
+    values = ["us-east-1a"]
+}
 
   filter {
     name   = "default-for-az"
     values = ["true"]
-  }
 }
-
-locals {
-  subnet_id = sort(data.aws_subnets.default.ids)[0]
 }
 
 ########################
@@ -174,7 +170,7 @@ resource "aws_instance" "ansible" {
   ami                    = "ami-0f3cf53976cd62294"
   instance_type          = "c7i-flex.large"
   key_name               = "taxi"
-  subnet_id              = local.subnet_id
+  subnet_id              = data.aws_subnet.az.id
   vpc_security_group_ids = [aws_security_group.demo-sg.id]
 
   iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
@@ -189,7 +185,7 @@ resource "aws_instance" "jenkins_master" {
   ami                    = "ami-0f3cf53976cd62294"
   instance_type          = "c7i-flex.large"
   key_name               = "taxi"
-  subnet_id              = local.subnet_id
+  subnet_id              = data.aws_subnet.az.id
   vpc_security_group_ids = [aws_security_group.demo-sg.id]
 
   iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
@@ -204,7 +200,7 @@ resource "aws_instance" "jenkins_slave" {
   ami                    = "ami-0f3cf53976cd62294"
   instance_type          = "c7i-flex.large"
   key_name               = "taxi"
-  subnet_id              = local.subnet_id
+  subnet_id              = data.aws_subnet.az.id
   vpc_security_group_ids = [aws_security_group.demo-sg.id]
 
   iam_instance_profile = aws_iam_instance_profile.ec2_profile.name
