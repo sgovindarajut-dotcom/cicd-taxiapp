@@ -134,21 +134,22 @@ resource "aws_iam_instance_profile" "ec2_profile" {
 ########################
 # S3 BUCKET
 ########################
-resource "aws_s3_bucket" "artifact_bucket" {
-  bucket = "my-war-bucket"
+#resource "aws_s3_bucket" "artifact_bucket" 
+#{
+ # bucket = "my-war-bucket"
 
-  tags = {
-    Name = "war-artifacts"
-  }
-}
+  #tags = {
+   # Name = "war-artifacts"
+  #}
+#}
 
-resource "aws_s3_bucket_versioning" "versioning" {
-  bucket = aws_s3_bucket.artifact_bucket.id
+#resource "aws_s3_bucket_versioning" "versioning" {
+ # bucket = aws_s3_bucket.artifact_bucket.id
 
-  versioning_configuration {
-    status = "Enabled"
-  }
-}
+  #versioning_configuration {
+   # status = "Enabled"
+  #}
+#}
 
 ########################
 # ECR REPO
@@ -219,9 +220,9 @@ resource "aws_instance" "jenkins_slave" {
 ########################
 # OUTPUTS
 ########################
-output "s3_bucket" {
-  value = aws_s3_bucket.artifact_bucket.bucket
-}
+#output "s3_bucket" {
+ # value = aws_s3_bucket.artifact_bucket.bucket
+#}
 
 output "ecr_repo_url" {
   value = aws_ecr_repository.app_repo.repository_url
